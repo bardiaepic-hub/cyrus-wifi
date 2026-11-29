@@ -133,6 +133,85 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
 .lb .x{top:16px;right:16px}.lb .p{left:16px;top:50%;transform:translateY(-50%)}.lb .n{right:16px;top:50%;transform:translateY(-50%)}
 .hd .sp{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--metal);opacity:.9}
 
+/* laser planner */
+.pl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.figc{position:relative;background:radial-gradient(70% 60% at 50% 40%,#fffaf0,var(--paper) 70%);border:1px solid var(--line);border-radius:28px;padding:20px 20px 16px;box-shadow:0 30px 60px -44px rgba(42,33,24,.5);position:sticky;top:96px}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--sand);border-radius:99px;padding:4px}
+.seg button{border:0;background:none;font:500 13.5px Poppins,sans-serif;color:var(--ink2);padding:9px 18px;border-radius:99px;cursor:pointer;transition:background .3s,color .3s}
+.seg button.on{background:var(--ink);color:#f7f1e7}
+.flip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 14px;font:500 13px Poppins,sans-serif;color:var(--ink2);cursor:pointer}
+.flip svg{width:16px;height:16px;transition:transform .6s var(--ease)}
+.flip.on svg{transform:rotate(180deg)}
+.body3d{position:relative;height:min(68vh,520px);margin-top:10px;perspective:1400px}
+.body3d .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1s var(--ease)}
+.body3d .bkf{transform:rotateY(180deg)}
+.body3d.back .fr{transform:rotateY(-180deg)}.body3d.back .bkf{transform:rotateY(0)}
+.body3d svg{width:100%;height:100%;overflow:visible}
+.bz{fill:#f3ead9;stroke:rgba(166,130,60,.45);stroke-width:1;transition:fill .45s var(--ease),filter .45s}
+.bz.z{cursor:pointer}
+.bz.z:hover{fill:#f0dcb0}
+.bz.sel{stroke:#a6823c;filter:drop-shadow(0 0 8px rgba(233,205,138,.9))}
+.bz.base{fill:#f7efe2;pointer-events:none}
+.bz.dec{fill:none;stroke:rgba(166,130,60,.35);pointer-events:none}
+.hint{text-align:center;font-size:12.5px;color:var(--taupe);margin:6px 0 0}
+.chips2{display:flex;flex-direction:column;gap:16px}
+.cg h4{font:500 12px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin:0 0 8px}
+.cg div{display:flex;flex-wrap:wrap;gap:8px}
+.ac{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 14px;font:500 13.5px Montserrat,sans-serif;color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:all .3s var(--ease)}
+.ac small{color:var(--taupe);font-weight:500}
+.ac:hover{border-color:var(--gold)}
+.ac.on{background:var(--ink);border-color:var(--ink);color:#f7f1e7}.ac.on small{color:#e9cd8a}
+.psum{margin-top:22px;background:var(--night);color:#f4ecdd;border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.psum::before{content:"";position:absolute;right:-30%;top:-60%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,163,94,.28),transparent 65%)}
+.psum h3{font:400 22px "ADLaM Display",sans-serif;margin:0 0 4px}
+.psum .empty{color:rgba(244,236,221,.6);font-size:14.5px;margin:0}
+.psum ul{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:6px;font-size:14px}
+.psum li{display:flex;justify-content:space-between;gap:12px;color:rgba(244,236,221,.8)}
+.psum li button{background:none;border:0;color:rgba(244,236,221,.45);cursor:pointer;font-size:16px;padding:0 0 0 6px}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid rgba(201,163,94,.25);padding-top:16px}
+.tot div span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,236,221,.55)}
+.tot div b{font:400 clamp(30px,3.4vw,40px)/1.1 "ADLaM Display",sans-serif;display:block;margin-top:4px}
+.tot div small{color:#e9cd8a;font-size:12.5px}
+.tip{margin:14px 0 0;background:rgba(201,163,94,.14);border:1px solid rgba(201,163,94,.35);border-radius:14px;padding:10px 14px;font-size:13.5px;color:#f1dfb4}
+.tip button{background:none;border:0;color:#fbe7b0;font:600 13.5px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.psum .btn{margin-top:18px;width:100%}
+.psum .fine{font-size:11.5px;color:rgba(244,236,221,.45);margin:10px 0 0;text-align:center}
+.pop{animation:popn .5s var(--ease)}
+@keyframes popn{40%{transform:scale(1.08)}}
+@media(max-width:900px){.pl{grid-template-columns:1fr}.figc{position:relative;top:0}.body3d{height:440px}}
+
+/* finder */
+.fnd{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center;background:linear-gradient(135deg,#fffaf0,var(--sand));border:1px solid rgba(201,163,94,.3);border-radius:32px;padding:clamp(26px,4vw,52px);position:relative;overflow:hidden}
+.fnd::after{content:"";position:absolute;left:-10%;bottom:-50%;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,226,170,.7),transparent 65%);pointer-events:none}
+.fnd .h2{font-size:clamp(36px,4vw,56px)}
+.fl p{color:var(--ink2);margin:16px 0 22px;max-width:26em}
+.fdots{display:flex;gap:8px}
+.fdots i{width:28px;height:4px;border-radius:4px;background:rgba(42,33,24,.12);transition:background .4s}
+.fdots i.on{background:var(--gold)}
+.fq{position:relative;z-index:1;min-height:300px}
+.fq .qn{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin:0 0 6px}
+.fq h3{font:400 clamp(24px,2.6vw,32px)/1.15 "ADLaM Display",sans-serif;margin:0 0 18px}
+.fo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fo button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:rgba(252,250,245,.85);border-radius:18px;padding:14px 16px;font:500 14.5px Montserrat,sans-serif;color:var(--ink);cursor:pointer;transition:all .35s var(--ease)}
+.fo button:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(42,33,24,.45)}
+.fo button i{font-style:normal;font-size:20px;width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fffaf0,#f1e2c2)}
+.fstep{animation:fin .6s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateX(24px)}}
+.fback{background:none;border:0;color:var(--taupe);font:500 13px Montserrat,sans-serif;cursor:pointer;margin-top:14px;padding:0}
+.res{background:var(--night);color:#f4ecdd;border-radius:24px;padding:26px;position:relative;overflow:hidden}
+.res::before{content:"";position:absolute;right:-20%;top:-50%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,163,94,.32),transparent 65%)}
+.res .qn{color:#e9cd8a}
+.res h3{color:#fff;margin-bottom:8px}
+.res p{color:rgba(244,236,221,.75);margin:0 0 16px;font-size:15px}
+.res .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.res .meta span{border:1px solid rgba(201,163,94,.4);border-radius:99px;padding:6px 12px;font-size:13px;color:#f1dfb4}
+.res .row{display:flex;gap:10px;flex-wrap:wrap}
+.res .btn.line{color:#f4ecdd;border-color:rgba(244,236,221,.4)}
+@media(max-width:860px){.fnd{grid-template-columns:1fr;gap:24px}.fq{min-height:0}}
+@media(max-width:420px){.fo{grid-template-columns:1fr}}
+
+.lz .btn.lzp{color:#f4ecdd;border-color:rgba(244,236,221,.35);margin-left:8px}
 /* treatments */
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -321,7 +400,7 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
 <header class="hd" id="hd"><i class="sp" id="sp"></i>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="By Shiva home"><span class="logo" role="img" aria-label="By Shiva logo"></span><b>By Shiva</b></a>
-    <nav class="nav" aria-label="Main"><a href="#treatments">Treatments</a><a href="#clinic">Clinic</a><a href="#laser">Laser</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+    <nav class="nav" aria-label="Main"><a href="#treatments">Treatments</a><a href="#clinic">Clinic</a><a href="#laser">Laser</a><a href="#plan">Prices</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
     <a class="tel" href="tel:07544154415">07544 154415</a>
     <button class="btn gold" data-book type="button">Book now</button>
   </div>
@@ -363,6 +442,20 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
   </div>
 </section>
 
+<section class="sec fnd-s" id="finder">
+  <div class="wrap">
+    <div class="fnd rv">
+      <div class="fl">
+        <div class="kick">Treatment finder</div>
+        <h2 class="h2">Not sure what <span class="it metal">to book?</span></h2>
+        <p>Answer three quick questions and we'll match you with the right treatment.</p>
+        <div class="fdots" id="fDots"><i></i><i></i><i></i></div>
+      </div>
+      <div class="fq" id="fQ" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec gal-s" id="clinic">
   <div class="wrap">
     <div class="head">
@@ -400,7 +493,27 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
         <div class="fact"><b>Two</b><span>Wavelengths, matched to your skin and hair</span></div>
         <div class="fact"><b>Free</b><span>Patch test 24 to 48 hours before your first session</span></div>
       </div>
-      <div class="rv" style="margin-top:32px"><button class="btn gold" data-book data-cat="Laser Hair Removal" type="button">Book a free patch test</button></div>
+      <div class="rv" style="margin-top:32px"><button class="btn gold" data-book data-cat="Laser Hair Removal" type="button">Book a free patch test</button> <a class="btn line lzp" href="#plan">Price my areas</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kick rv">Laser planner</div><h2 class="h2 rv">Build your <span class="it metal">laser plan.</span></h2></div>
+      <p class="rv">Tap the areas you'd like treated and see your price per session and for a course of six, with the sixth session free.</p>
+    </div>
+    <div class="pl">
+      <div class="figc rv">
+        <div class="pt"><div class="seg" id="gSeg"><button class="on" data-g="w" type="button">Women</button><button data-g="m" type="button">Men</button></div><button class="flip" id="flipB" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Back view</span></button></div>
+        <div class="body3d" id="b3d"><div class="face fr" id="bFront"></div><div class="face bkf" id="bBack"></div></div>
+        <p class="hint">Tap the body or pick from the list</p>
+      </div>
+      <div class="plr">
+        <div class="chips2 rv" id="aChips"></div>
+        <div class="psum rv" id="pSum"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -438,7 +551,7 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
       <div><h4>Contact</h4><a href="tel:07544154415">07544 154415</a><a href="#visit">1353 High Road, N20 9HR</a></div>
       <div><h4>Policies</h4><a href="#visit">Cancellation</a><a href="#visit">Patch tests</a><a href="#visit">Privacy</a></div>
     </div>
-    <div class="cred"><span>© <span id="yr">2026</span> By Shiva Beauty &amp; Laser Clinic</span><span>Website by Cyrus Digital</span></div>
+    <div class="cred"><span>© <span id="yr">2026</span> By Shiva Beauty &amp; Laser Clinic</span><span><a href="app/" style="color:inherit">Staff login</a> · Website by Cyrus Digital</span></div>
   </div>
 </footer>
 
@@ -580,6 +693,169 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => { if (e.target.id === "fF") { save(); render(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && bk.classList.contains("open")) closeB(); });
+/* ---------- laser planner ---------- */
+const AREAS = {
+  w: [
+    ["Face",[["Upper Lip",30,150,["lip"],10],["Chin",40,200,["chin"],10],["Upper Lip & Chin",50,250,["lip","chin"],15],["Full Face",70,350,["face","lip","chin"],20],["Neck",50,250,["neck"],15],["Full Face & Neck",90,450,["face","lip","chin","neck"],30]]],
+    ["Arms",[["Underarms",40,200,["underarm"],15],["Half Arms",60,300,["forearm"],20],["Full Arms",80,400,["forearm","upperarm"],30],["Full Arms & Underarms",100,500,["forearm","upperarm","underarm"],35]]],
+    ["Intimate",[["Bikini Line",70,350,["bikini"],20],["Brazilian & Peri Anal",100,500,["bikini"],30],["Hollywood & Peri Anal",130,650,["bikini"],40]]],
+    ["Body & legs",[["Half Leg",100,500,["calves"],30],["Full Leg",160,750,["calves","thighs"],60],["Full Back",120,600,["back"],30],["Full Body",250,1250,["*"],120]]]
+  ],
+  m: [
+    ["Face",[["Nose",28,140,["nose"],10],["Ears",28,140,["ears"],10],["Beard Line",80,400,["beard"],20],["Neck",70,350,["neck"],15]]],
+    ["Body",[["Chest",100,500,["chest"],30],["Stomach",90,450,["stomach"],30],["Shoulders",80,400,["shoulders"],20],["Full Back",130,650,["back"],40]]],
+    ["Arms, hands & feet",[["Half Arms",60,300,["forearm"],20],["Full Arms",80,400,["forearm","upperarm"],30],["Hands",40,200,["hands"],10],["Feet",40,200,["feet"],10]]]
+  ]
+};
+const PRIMARY = {w:{lip:"Upper Lip",chin:"Chin",face:"Full Face",neck:"Neck",underarm:"Underarms",forearm:"Half Arms",upperarm:"Full Arms",bikini:"Bikini Line",calves:"Half Leg",thighs:"Full Leg",back:"Full Back"},
+                 m:{nose:"Nose",ears:"Ears",beard:"Beard Line",neck:"Neck",chest:"Chest",stomach:"Stomach",shoulders:"Shoulders",back:"Full Back",forearm:"Half Arms",upperarm:"Full Arms",hands:"Hands",feet:"Feet"}};
+const ALLZ = {w:["face","lip","chin","neck","underarm","upperarm","forearm","bikini","thighs","calves","back"]};
+const P = {g:"w", sel:[]};
+const BASEZ = ["face","thighs","calves","hands","feet","forearm","upperarm"];
+const flatA = g => AREAS[g].flatMap(x => x[1]);
+const findA = (g, n) => flatA(g).find(a => a[0] === n);
+const zonesOf = a => a[3][0] === "*" ? ALLZ.w : a[3];
+/* figure: [zone, path, mirror?, view] ; zone "" = base silhouette */
+const FIG_FRONT = [
+  ["", "M70 100 Q110 92 150 100 L156 112 Q150 150 146 196 Q144 230 150 262 L70 262 Q76 230 74 196 Q70 150 64 112Z"],
+  ["chest", "M74 108 Q110 101 146 108 L144 158 L76 158Z"],
+  ["stomach", "M76 161 L144 161 Q142 200 146 234 L74 234 Q78 200 76 161Z"],
+  ["bikini", "M80 238 L140 238 L124 270 Q110 280 96 270Z"],
+  ["upperarm", "M64 110 Q50 114 48 142 L44 186 L60 188 L68 144Z", 1],
+  ["forearm", "M44 190 L60 192 L54 250 L38 248Z", 1],
+  ["hands", "M38 252 L54 254 Q58 270 50 280 Q40 284 36 272Z", 1],
+  ["underarm", "M64 116 Q60 128 66 140 Q72 128 70 116Z", 1],
+  ["thighs", "M72 264 L108 264 L104 350 L80 350Z", 1],
+  ["calves", "M80 354 L104 354 L100 430 L86 430Z", 1],
+  ["feet", "M84 434 L102 434 Q106 446 96 450 L78 450 Q76 440 84 434Z", 1],
+  ["neck", "M98 72 L122 72 L125 98 L95 98Z"],
+  ["ears", "M84 40 Q78 48 84 60 Q88 52 87 42Z", 1],
+  ["face", "M110 14 C134 14 138 34 137 50 C136 70 124 82 110 82 C96 82 84 70 83 50 C82 34 86 14 110 14Z"],
+  ["beard", "M86 52 Q88 80 110 82 Q132 80 134 52 Q130 72 110 74 Q90 72 86 52Z"],
+  ["nose", "M106 44 L114 44 L116 56 Q110 59 104 56Z"],
+  ["lip", "M100 61 Q110 57 120 61 Q110 66 100 61Z"],
+  ["chin", "M101 70 Q110 66 119 70 Q118 79 110 80 Q102 79 101 70Z"]
+];
+const FIG_BACK = [
+  ["back", "M70 100 Q110 92 150 100 L156 112 Q150 150 146 196 Q144 226 148 246 L72 246 Q76 226 74 196 Q70 150 64 112Z"],
+  ["shoulders", "M70 100 Q110 92 150 100 L155 112 Q130 104 110 104 Q90 104 65 112Z"],
+  ["", "M72 248 L148 248 Q152 258 150 266 L70 266 Q68 258 72 248Z"],
+  ["upperarm", "M64 110 Q50 114 48 142 L44 186 L60 188 L68 144Z", 1],
+  ["forearm", "M44 190 L60 192 L54 250 L38 248Z", 1],
+  ["hands", "M38 252 L54 254 Q58 270 50 280 Q40 284 36 272Z", 1],
+  ["thighs", "M72 268 L108 268 L104 350 L80 350Z", 1],
+  ["calves", "M80 354 L104 354 L100 430 L86 430Z", 1],
+  ["feet", "M84 434 L102 434 Q106 446 96 450 L78 450 Q76 440 84 434Z", 1],
+  ["neck", "M98 72 L122 72 L125 98 L95 98Z"],
+  ["", "M110 14 C134 14 138 34 137 50 C136 70 124 82 110 82 C96 82 84 70 83 50 C82 34 86 14 110 14Z"]
+];
+const figSVG = (list, extra) => `<svg viewBox="20 6 180 452" role="img" aria-label="Body map"><defs><linearGradient id="zg${extra}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f8e2a4"/><stop offset=".55" stop-color="#d7b061"/><stop offset="1" stop-color="#b48a3e"/></linearGradient></defs>` +
+  list.map(([z, d, m]) => { const p = `<path class="bz" data-z="${z}" d="${d}"/>`; return m ? p + `<path class="bz" data-z="${z}" d="${d}" transform="translate(220 0) scale(-1 1)"/>` : p; }).join("") +
+  (extra === "b" ? `<path class="bz dec" d="M110 104 L110 240"/>` : `<path class="bz dec" d="M96 30 Q104 26 108 30 M112 30 Q116 26 124 30"/>`) + `</svg>`;
+$("#bFront").innerHTML = figSVG(FIG_FRONT, "f");
+$("#bBack").innerHTML = figSVG(FIG_BACK, "b");
+$("#b3d").addEventListener("click", e => {
+  const p = e.target.closest(".bz.z"); if (!p) return;
+  const z = p.dataset.z, cur = P.sel.find(n => zonesOf(findA(P.g, n)).includes(z));
+  if (cur) P.sel = P.sel.filter(n => n !== cur); else addArea(PRIMARY[P.g][z]);
+  drawPlan();
+});
+const fmt = n => "£" + n.toLocaleString("en-GB");
+function addArea(n) {
+  const a = findA(P.g, n); if (!a) return;
+  const z = zonesOf(a);
+  P.sel = P.sel.filter(m => { const b = findA(P.g, m); return !zonesOf(b).some(x => z.includes(x)); });
+  P.sel.push(n);
+  if (z.includes("back") && z.length === 1) setView(true);
+}
+const setView = b => { $("#b3d").classList.toggle("back", b); $("#flipB").classList.toggle("on", b); $("#flipB span").textContent = b ? "Front view" : "Back view"; };
+function drawPlan() {
+  const g = P.g, avail = Object.keys(PRIMARY[g]);
+  const on = new Set(P.sel.flatMap(n => zonesOf(findA(g, n))));
+  $$("#b3d .bz[data-z]").forEach(p => { const z = p.dataset.z, ok = !!z && avail.includes(z); p.style.display = !z || ok || BASEZ.includes(z) ? "" : "none"; p.classList.toggle("base", !ok); p.classList.toggle("z", ok); p.classList.toggle("sel", on.has(z)); p.style.fill = on.has(z) ? `url(#zg${p.closest(".bkf") ? "b" : "f"})` : ""; });
+  $("#aChips").innerHTML = AREAS[g].map(([h, list]) => `<div class="cg"><h4>${h}</h4><div>${list.map(a => `<button class="ac ${P.sel.includes(a[0]) ? "on" : ""}" data-a="${esc(a[0])}" type="button" aria-pressed="${P.sel.includes(a[0])}">${esc(a[0])}<small>${fmt(a[1])}</small></button>`).join("")}</div></div>`).join("");
+  const items = P.sel.map(n => findA(g, n));
+  const one = items.reduce((s, a) => s + a[1], 0), six = items.reduce((s, a) => s + a[2], 0), save = one * 6 - six;
+  const fb = findA("w", "Full Body");
+  const tip = g === "w" && !P.sel.includes("Full Body") && one > fb[1] ? `<p class="tip">Tip: Full Body is ${fmt(fb[1])} a session, which saves you ${fmt(one - fb[1])}. <button data-fb type="button">Switch to Full Body</button></p>` : "";
+  $("#pSum").innerHTML = items.length ? `<h3>Your plan</h3><ul>${items.map(a => `<li><span>${esc(a[0])}</span><span>${fmt(a[1])}<button data-rm="${esc(a[0])}" type="button" aria-label="Remove ${esc(a[0])}">×</button></span></li>`).join("")}</ul>
+    <div class="tot"><div><span>Per session</span><b class="metal" id="t1">${fmt(one)}</b></div><div><span>Course of 6</span><b>${fmt(six)}</b><small>${save > 0 ? "You save " + fmt(save) : ""}</small></div></div>${tip}
+    <button class="btn gold" id="planBook" type="button">Book a free patch test</button><p class="fine">Prices from our current menu. Free patch test before your first session.</p>`
+    : `<h3>Your plan</h3><p class="empty">Nothing selected yet. Tap an area on the body or in the list to start building your plan.</p>`;
+  const t = $("#t1"); if (t) { t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop"); }
+}
+$("#aChips").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; const n = b.dataset.a; if (P.sel.includes(n)) P.sel = P.sel.filter(m => m !== n); else addArea(n); drawPlan(); });
+$("#pSum").addEventListener("click", e => {
+  const r = e.target.closest("[data-rm]"); if (r) { P.sel = P.sel.filter(m => m !== r.dataset.rm); drawPlan(); return; }
+  if (e.target.closest("[data-fb]")) { P.sel = []; addArea("Full Body"); drawPlan(); return; }
+  if (e.target.closest("#planBook")) {
+    const items = P.sel.map(n => findA(P.g, n));
+    openB("Laser Hair Removal");
+    S.tr = ["Laser: " + P.sel.join(", ") + (P.g === "w" ? " (Women)" : " (Men)"), Math.min(150, items.reduce((s, a) => s + a[4], 0) + 15)];
+    S.step = 1; render();
+  }
+});
+$("#gSeg").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b || b.dataset.g === P.g) return; P.g = b.dataset.g; P.sel = []; $$("#gSeg button").forEach(x => x.classList.toggle("on", x === b)); drawPlan(); });
+$("#flipB").addEventListener("click", () => setView(!$("#b3d").classList.contains("back")));
+drawPlan();
+
+/* ---------- treatment finder ---------- */
+const FX = {
+  start: {q:"What would you love help with?", o:[["🌿","Unwanted hair","hair"],["✨","Dull or tired skin","dull"],["🫧","Breakouts","spots"],["🌙","Fine lines & texture","lines"],["🪷","Tension & stress","mass"],["💅","Hands & feet","nails"],["👁️","Brows & lashes","bl"]]},
+  hair: {q:"How long should results last?", o:[["⏳","Long term, ideally for good","R:laser"],["🗓️","A few weeks","R:wax"],["✂️","Just a quick tidy","R:thread"]]},
+  dull: {q:"Who's it for?", o:[["🙋‍♀️","Me","T:dull"],["🙋‍♂️","Him","R:blacktie"],["🧒","A teen","R:teen"]]},
+  spots: {q:"Who's it for?", o:[["🙋‍♀️","Me","T:spots"],["🙋‍♂️","Him","R:blacktie"],["🧒","A teen","R:teen"]]},
+  lines: {q:"How much time do you have?", o:[["⏱️","Under an hour","R:glow"],["🕐","About an hour","R:micro"],["🛁","Treat me, 80 minutes","R:glace"]]},
+  mass: {q:"What does your body need?", o:[["🕯️","Pure relaxation","R:aroma"],["💪","Work out the knots","R:deep"],["🌸","I'm expecting","R:preg"],["🌊","A classic all-rounder","R:swed"]]},
+  nails: {q:"What are you after?", o:[["💎","Strong, lasts 3+ weeks","R:biab"],["💄","Glossy colour, 2 weeks","R:shellac"],["🫶","Full pamper","R:deluxe"]]},
+  bl: {q:"What would you like done?", o:[["〰️","Brows","R:browlam"],["👁️","Lashes","R:lashlift"],["✨","Both","R:bothlam"]]},
+  T: {q:"How much time do you have?", o:[["⏱️","Under an hour","X45"],["🕐","About an hour","X60"],["🛁","Treat me, 80 minutes","X80"]]}
+};
+const RES = {
+  laser:["Laser hair removal","Candela GentleMax Pro Plus®, safe on every skin tone. Build your plan to see your exact price.","Laser Hair Removal",null,"from £28 a session","plan"],
+  wax:["Hot wax","Smooth for weeks, with a gentle hot wax that's kinder on sensitive skin.","Waxing",null,"15 to 45 min"],
+  thread:["Threading","Precise, quick shaping for brows and face.","Threading",null,"10 to 30 min"],
+  blacktie:["Black Tie Facial","A deep clean, hydrate and reset made for men's skin.","Facials","Black Tie Facial (For Men)","60 min · £110"],
+  teen:["Teen Facial","A gentle clearing facial for young skin, with simple aftercare advice.","Facials","Teen Facial","30 min · £45"],
+  glow:["Glow Brightening Facial","A quick brightening boost that brings back your glow.","Facials","Glow Brightening Facial","45 min · £90"],
+  cind:["Cinderella Facial","Our signature pick-me-up for instantly fresher, plumper skin.","Facials","Cinderella Facial","60 min · £100"],
+  clear:["Pure Complexion Clearing Facial","Deep cleanse and extractions to calm breakouts and congestion.","Facials","Pure Complexion Clearing Facial","60 min · £95"],
+  micro:["Microneedling","Stimulates collagen to soften fine lines, scarring and texture.","Facials","Microneedling","60 min · £140"],
+  glace:["Glacé™ Signature Facial","Our most indulgent facial. 80 minutes of cooling, sculpting and glow.","Facials","Glacé™ Signature Facial","80 min · £150"],
+  aroma:["Aromatherapy Massage","Warm oils and slow, flowing pressure to switch off completely.","Massage","Aromatherapy Massage","60 min"],
+  deep:["Deep Tissue Massage","Firm, focused work on tight shoulders, back and knots.","Massage","Deep Tissue Massage","60 min"],
+  preg:["Pregnancy Massage","Safe, supported positioning to ease aches for mums to be.","Massage","Pregnancy Massage","60 min"],
+  swed:["Swedish Massage","The classic. Relaxing, full body, just the right pressure.","Massage","Swedish Massage","60 min"],
+  biab:["BIAB","Builder gel that strengthens your natural nails and lasts for weeks.","Nails","BIAB","60 min · 20% off online"],
+  shellac:["Shellac Manicure","High shine colour that stays chip free for around two weeks.","Nails","Shellac Manicure","45 min"],
+  deluxe:["Deluxe Manicure","Soak, shape, scrub, massage and polish. Proper me time.","Nails","Deluxe Manicure","60 min"],
+  browlam:["Brow Lamination","Fuller, brushed up brows that hold their shape for weeks.","Brows & Lashes","Brow Lamination","45 min"],
+  lashlift:["Lash Lift","A natural curl and lift, no extensions needed.","Brows & Lashes","Lash Lift","45 min"],
+  bothlam:["Brow & Lash Lamination","The full refresh, brows and lashes done together.","Brows & Lashes","Brow & Lash Lamination","60 min"]
+};
+const F = {path:[], skin:null};
+function drawF() {
+  const k = F.path[F.path.length - 1] || "start";
+  $$("#fDots i").forEach((d, i) => d.classList.toggle("on", i < Math.min(3, F.path.length + 1)));
+  if (k.startsWith("R:")) {
+    const r = RES[k.slice(2)];
+    $("#fQ").innerHTML = `<div class="res fstep"><p class="qn">We recommend</p><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><div class="meta"><span>${esc(r[4])}</span><span>10% off your first visit</span></div><div class="row">${r[5] ? `<a class="btn gold" href="#plan">Build my laser plan</a>` : `<button class="btn gold" data-fbook type="button">Book this</button>`}<button class="btn line" data-fre type="button">Start again</button></div></div>`;
+    $("#fQ").dataset.res = k.slice(2); return;
+  }
+  const node = k.startsWith("T:") ? FX.T : FX[k];
+  $("#fQ").innerHTML = `<div class="fstep"><p class="qn">Question ${F.path.length + 1}</p><h3>${esc(node.q)}</h3><div class="fo">${node.o.map(o => `<button data-fo="${o[2]}" type="button"><i aria-hidden="true">${o[0]}</i>${esc(o[1])}</button>`).join("")}</div>${F.path.length ? `<button class="fback" data-fbk type="button">← Back</button>` : ""}</div>`;
+}
+$("#fQ").addEventListener("click", e => {
+  const o = e.target.closest("[data-fo]");
+  if (o) { let v = o.dataset.fo; const cur = F.path[F.path.length - 1] || "";
+    if (v.startsWith("X")) { const t = v.slice(1), sk = cur.slice(2); v = "R:" + (t === "80" ? "glace" : sk === "spots" ? "clear" : t === "45" ? "glow" : "cind"); }
+    F.path.push(v); drawF(); return; }
+  if (e.target.closest("[data-fbk]")) { F.path.pop(); drawF(); return; }
+  if (e.target.closest("[data-fre]")) { F.path = []; drawF(); return; }
+  if (e.target.closest("[data-fbook]")) { const r = RES[$("#fQ").dataset.res]; openB(r[2]); if (r[3]) { const c = CATS.find(c => c.n === r[2]); const t = c && c.t.find(t => t[0] === r[3]); if (t) { S.tr = t; S.step = 1; render(); } } }
+});
+drawF();
+
 }
 </script>
 </body>
