@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guest WiFi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quick and friendly, read on a phone at a table
+   IDEA a table tent card: one object, the network on it, nothing else in the way
+   PICTURE big WiFi signal arcs that light up when the password is copied
+   COLOUR white card on the venue colour, ink near-black, one accent (venue colour)
+   TYPE Figtree 800 for names, JetBrains Mono for the password so 0/O and l/1 read clearly
+   LAYOUT single column card, phone first; centred card on wider screens */
+:root{color-scheme:light dark;--bg:light-dark(#0e8f8c,#062e2d);--card:light-dark(#ffffff,#121a1a);--ink:light-dark(#111716,#eef5f4);--soft:light-dark(#5c6b69,#a3b5b3);--line:light-dark(#dfe7e6,#26302f);--acc:light-dark(#0e8f8c,#3fd1cb);--accInk:light-dark(#ffffff,#06201f);--field:light-dark(#f3f7f7,#1a2423);--star:#f5b301}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100svh;display:flex;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 16px 28px}
+.card{width:100%;max-width:440px;background:var(--card);border-radius:28px;padding:28px 22px 22px;align-self:flex-start;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.sig{display:block;width:120px;height:92px;margin:2px auto 6px}
+.sig path{fill:none;stroke:var(--line);stroke-width:11;stroke-linecap:round;transition:stroke .35s}
+.sig circle{fill:var(--line);transition:fill .35s}
+.on .sig path,.on .sig circle{stroke:var(--acc)}
+.on .sig circle{fill:var(--acc)}
+.on .sig path:nth-of-type(1){transition-delay:.08s}.on .sig path:nth-of-type(2){transition-delay:.16s}.on .sig path:nth-of-type(3){transition-delay:.24s}
+h1{font-size:clamp(28px,8vw,36px);line-height:1.05;letter-spacing:-.02em;text-align:center;margin:0 0 4px;font-weight:800;text-wrap:balance}
+.sub{text-align:center;color:var(--soft);margin:0 0 22px}
+.field{background:var(--field);border-radius:18px;padding:14px 14px 14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.field .t{flex:1}
+.lab{font-size:13px;color:var(--soft);display:block}
+.val{font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.pw{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-weight:500;font-size:20px;letter-spacing:.02em}
+.mini{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.mini:focus-visible,.big:focus-visible,.rev:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.big{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--acc);color:var(--accInk);font:800 18px Figtree,system-ui,sans-serif;cursor:pointer;margin:6px 0 4px;transition:transform .12s}
+.big:active{transform:scale(.98)}
+.done{text-align:center;font-weight:700;color:var(--acc);min-height:24px;margin:4px 0 14px}
+.steps{margin:0 0 6px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:7px 0}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-weight:800;font-size:14px}
+.tabs{display:flex;gap:6px;background:var(--field);border-radius:14px;padding:4px;margin:18px 0 8px}
+.tab{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--soft);font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.and{display:block;text-align:center;margin:8px 0 2px;color:var(--acc);font-weight:700;text-decoration:none;min-height:44px;line-height:44px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.rv{text-align:center}
+.stars{font-size:28px;letter-spacing:4px;color:var(--star);margin:0 0 2px}
+.rv h2{font-size:22px;line-height:1.15;margin:0 0 4px;font-weight:800}
+.rv p{color:var(--soft);margin:0 0 14px}
+.rev{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:16px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:800;font-size:17px}
+.rev svg{width:20px;height:20px}
+.foot{text-align:center;font-size:13px;color:var(--soft);margin:18px 0 0}
+.foot a{color:inherit}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.sig path,.sig circle,.big{transition:none}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <svg class="sig" viewBox="0 0 120 92" aria-hidden="true">
+    <circle cx="60" cy="80" r="8"/>
+    <path d="M42 62a26 26 0 0 1 36 0"/>
+    <path d="M26 46a48 48 0 0 1 68 0"/>
+    <path d="M10 30a70 70 0 0 1 100 0"/>
+  </svg>
+  <h1 id="biz">Guest WiFi</h1>
+  <p class="sub" id="sub">Free WiFi for customers</p>
+
+  <div class="field">
+    <div class="t"><span class="lab">Network</span><span class="val" id="ssid"></span></div>
+    <button class="mini" id="cpS" type="button">Copy</button>
+  </div>
+  <div class="field">
+    <div class="t"><span class="lab">Password</span><span class="val pw" id="pw"></span></div>
+  </div>
+
+  <button class="big" id="cpP" type="button">Copy password</button>
+  <div class="done" id="msg" role="status" aria-live="polite"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tI" aria-selected="true" type="button">iPhone</button>
+    <button class="tab" role="tab" id="tA" aria-selected="false" type="button">Android</button>
+  </div>
+  <ol class="steps" id="sI">
+    <li><span>Tap <b>Copy password</b> above</span></li>
+    <li><span>Open <b>Settings</b>, then <b>Wi-Fi</b></span></li>
+    <li><span>Tap <b id="n1"></b> and paste the password</span></li>
+  </ol>
+  <ol class="steps" id="sA" hidden>
+    <li><span>Tap <b>Copy password</b> above</span></li>
+    <li><span>Tap <b>Open WiFi settings</b> below</span></li>
+    <li><span>Choose <b id="n2"></b> and paste the password</span></li>
+  </ol>
+  <a class="and" id="aW" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end" hidden>Open WiFi settings</a>
+
+  <section id="rvBox" hidden>
+    <hr>
+    <div class="rv">
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <h2>Enjoying your visit?</h2>
+      <p>A quick Google review really helps us.</p>
+      <a class="rev" id="rvLink" href="#" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.3-.4-2s.1-1.4.4-2V7.1H2A11 11 0 0 0 1 12c0 1.8.4 3.4 1 4.9L5.7 14z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 7.1L5.7 10c.9-2.7 3.4-4.6 6.3-4.6z"/></svg>
+        Leave a Google review
+      </a>
+    </div>
+  </section>
+
+  <p class="foot">Powered by <a href="https://cyrusdigital.co.uk" rel="noopener">Cyrus Digital</a></p>
+</main>
+
+<script>
+{
+  /* ===== Edit these for each business ===== */
+  const CONFIG = {
+    business: "Grandi Morsi",
+    tagline: "Free WiFi for our guests",
+    ssid: "BT-Z8FJGJ",
+    password: "aKe6GuxN6DuJUR",
+    reviewLink: "https://search.google.com/local/writereview?placeid=ChIJme1oKgIZdkgRr3_z2a7Mj94", /* leave empty to hide */
+    colour: "#2b4a45"          /* optional brand colour */
+  };
+  /* ======================================== */
+
+  const $ = id => document.getElementById(id);
+  $("biz").textContent = CONFIG.business;
+  $("sub").textContent = CONFIG.tagline;
+  $("ssid").textContent = CONFIG.ssid;
+  $("pw").textContent = CONFIG.password;
+  $("n1").textContent = CONFIG.ssid;
+  $("n2").textContent = CONFIG.ssid;
+  document.title = CONFIG.business === "Guest WiFi" ? "Guest WiFi" : CONFIG.business + " WiFi";
+  if (CONFIG.colour) { document.documentElement.style.setProperty("--acc", `light-dark(${CONFIG.colour}, color-mix(in srgb, ${CONFIG.colour} 45%, white))`); document.documentElement.style.setProperty("--bg", CONFIG.colour); document.documentElement.style.setProperty("--accInk", "light-dark(#ffffff, #10201e)"); }
+  if (/^https:\/\//.test(CONFIG.reviewLink)) { $("rvLink").href = CONFIG.reviewLink; $("rvBox").hidden = false; }
+
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const pick = a => {
+    $("tA").setAttribute("aria-selected", a); $("tI").setAttribute("aria-selected", !a);
+    $("sA").hidden = !a; $("sI").hidden = a; $("aW").hidden = !(a && isAndroid);
+  };
+  $("tI").addEventListener("click", () => pick(false));
+  $("tA").addEventListener("click", () => pick(true));
+  pick(isAndroid);
+
+  const selectText = el => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  const copy = async (text, el, ok) => {
+    try { await navigator.clipboard.writeText(text); $("msg").textContent = ok; }
+    catch (e) { selectText(el); $("msg").textContent = "Selected. Tap Copy in the menu."; }
+  };
+  $("cpP").addEventListener("click", () => {
+    copy(CONFIG.password, $("pw"), "Password copied. Now open WiFi settings.");
+    $("card").classList.add("on");
+  });
+  $("cpS").addEventListener("click", () => copy(CONFIG.ssid, $("ssid"), "Network name copied."));
+}
+</script>
+</body>
+</html>
