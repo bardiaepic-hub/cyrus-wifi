@@ -66,7 +66,7 @@ h1,h2,h3{font-family:"ADLaM Display",Georgia,serif;font-weight:400;letter-spacin
 .arch .frame{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(42,33,24,.55);background:var(--sand)}
 .arch .frame img{width:100%;height:100%;object-fit:cover;animation:breathe 18s ease-in-out infinite alternate}
 .arch::after{content:"";position:absolute;inset:-14px;border-radius:999px 999px 34px 34px;border:1px solid rgba(166,130,60,.45);pointer-events:none}
-.glass{position:absolute;left:-46px;bottom:34px;width:min(300px,78%);background:rgba(252,250,244,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:18px 20px;box-shadow:0 24px 50px -24px rgba(42,33,24,.45);animation:float 7s ease-in-out infinite}
+.glass{position:absolute;left:-46px;bottom:34px;width:min(330px,82%);background:rgba(252,250,244,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:18px 20px;box-shadow:0 24px 50px -24px rgba(42,33,24,.45);animation:float 7s ease-in-out infinite}
 .glass .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .glass .row:first-of-type{border-top:0}
 .glass small{color:var(--taupe)}
@@ -107,9 +107,10 @@ h1,h2,h3{font-family:"ADLaM Display",Georgia,serif;font-weight:400;letter-spacin
 /* laser */
 .laser{background:var(--sand)}
 .laser .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;align-items:center}
-.mach{position:relative;background:linear-gradient(160deg,#fbf7ef,#efe3cc);border-radius:999px 999px 28px 28px;aspect-ratio:5/6;display:grid;place-items:end center;overflow:hidden;border:1px solid rgba(166,130,60,.3)}
-.mach img{width:86%;mix-blend-mode:multiply;transform:translateY(6%)}
-.mach .ring{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(166,130,60,.5);top:16%;animation:spin 40s linear infinite}
+.mach{position:relative;border-radius:999px 999px 28px 28px;aspect-ratio:5/6;overflow:hidden;box-shadow:0 40px 70px -40px rgba(42,33,24,.55)}
+.mach img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mach:hover img{transform:scale(1.04)}
+.mach::after{content:"";position:absolute;inset:12px;border-radius:999px 999px 20px 20px;border:1px solid rgba(255,255,255,.7);pointer-events:none}
 .laser h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:18px}
 .laser p.l{color:var(--ink2);font-size:17px;margin:0 0 26px}
 .feats{display:grid;gap:12px;margin-bottom:28px}
@@ -154,7 +155,8 @@ h1,h2,h3{font-family:"ADLaM Display",Georgia,serif;font-weight:400;letter-spacin
 @media(max-width:900px){.visit .wrap{grid-template-columns:1fr}}
 
 /* footer */
-.ft{background:var(--ink);color:rgba(247,241,231,.8);padding:70px 0 110px;margin-top:40px}
+.ft{background:var(--ink);color:rgba(247,241,231,.8);padding:70px 0 40px;margin-top:40px}
+@media(max-width:760px){.ft{padding-bottom:110px}}
 .ft .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
 .ft h4{color:var(--cream);font:600 15px Montserrat,sans-serif;margin:0 0 14px}
 .ft a{display:block;text-decoration:none;padding:4px 0;font-size:14.5px}
@@ -265,7 +267,7 @@ h1,h2,h3{font-family:"ADLaM Display",Georgia,serif;font-weight:400;letter-spacin
     <div class="arch rv-in">
       <div class="frame"><img src="https://byshiva.co.uk/wp-content/uploads/2026/06/bysgiva-1024x773.jpg" alt="Inside the By Shiva clinic in Whetstone" fetchpriority="high"></div>
       <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 104 104"><defs><path id="c" d="M52 52m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><text font-size="9.5" letter-spacing="3" fill="#c9a35e" font-family="Montserrat"><textPath href="#c">ALL SKIN TONES ✦ CANDELA LASER ✦ </textPath></text></svg>
+        <svg viewBox="0 0 104 104"><defs><path id="c" d="M52 52m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><text font-size="9.5" letter-spacing="3" fill="#c9a35e" font-family="Montserrat"><textPath href="#c">ALL SKIN TONES ✦ CANDELA ✦ </textPath></text></svg>
         <span>All skin<br>tones</span>
       </div>
       <div class="glass">
@@ -291,7 +293,7 @@ h1,h2,h3{font-family:"ADLaM Display",Georgia,serif;font-weight:400;letter-spacin
 
 <section class="sec laser" id="laser">
   <div class="wrap">
-    <div class="mach rv-in"><div class="ring"></div><img src="https://byshiva.co.uk/wp-content/uploads/2026/06/byshiva-machine-laser-889x1024.jpg" alt="Candela GentleMax Pro Plus laser"></div>
+    <div class="mach rv-in"><img src="https://byshiva.co.uk/wp-content/uploads/2026/06/byshiva-machine-laser-889x1024.jpg" alt="Candela GentleMax Pro Plus laser"></div>
     <div>
       <h2 class="rv-in">Laser, done properly, on the <span class="it">Candela GentleMax Pro Plus®</span></h2>
       <p class="l rv-in">A dual-wavelength clinical laser used in clinics worldwide. Two wavelengths in one system means we can treat every skin tone safely, with faster sessions and dependable long-term reduction.</p>
