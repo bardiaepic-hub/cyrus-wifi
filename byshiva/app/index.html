@@ -236,8 +236,8 @@ a.b{text-decoration:none;color:inherit}
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const TH = {Shiva:"#c9a35e", Ava:"#c98a8a", Nina:"#86a386"};
-const TR = [["Laser Full Leg",60,160],["Laser Underarms & Bikini",35,110],["Laser Upper Lip & Chin",15,50],["Laser Beard Line",20,80],["Glacé™ Signature Facial",80,150],["Glow Brightening Facial",45,90],["Cinderella Facial",60,100],["Microneedling",60,140],["BIAB",60,45],["Shellac Manicure",45,30],["Deluxe Pedicure",60,45],["Brow & Lash Lamination",60,75],["Lash Lift",45,50],["Deep Tissue Massage",60,70],["Aromatherapy Massage",60,70],["Eyebrow Threading",15,12]];
+const TH = {Shiva:"#c9a35e", Rima:"#c98a8a"};
+const TR = [["Laser Full Leg",60,160],["Laser Underarms & Bikini",35,110],["Laser Upper Lip & Chin",15,50],["Laser Beard Line",20,80],["Laser Rejuvenation Face & Neck",45,160],["Glacé™ Signature Facial",80,150],["Glow Brightening Facial",45,90],["Cinderella Facial",60,100],["Microneedling",60,150],["BIAB on Natural Nails",60,50],["Shellac Manicure",45,35],["Deluxe Pedicure",60,55],["Brow & Lash Lamination",75,90],["Lash Lift",45,45],["Deep Tissue Massage",60,78],["Aromatherapy Massage",60,75],["Eyebrow Threading",15,12],["Brazilian Hot Wax",30,35]];
 const trI = n => TR.find(t => t[0] === n);
 const CLIENTS = [
   ["Leila Rahimi","07700 900112",["Laser course 3 of 6"],"Skin type III. Patch test done 12 Oct.",9],
@@ -260,21 +260,21 @@ let uid = 1;
 const A = (time, name, tr, th, extra = {}) => ({id: uid++, s: t2m(time), name, tr, th, d: trI(tr) ? trI(tr)[1] : 60, ...extra});
 const todayList = [
   A("10:00","Leila Rahimi","Laser Full Leg","Shiva"),
-  A("10:00","Emma Turner","BIAB","Ava"),
-  A("11:15","Priya Shah","Glow Brightening Facial","Nina"),
+  A("10:00","Emma Turner","BIAB on Natural Nails","Rima"),
+  A("11:15","Priya Shah","Glow Brightening Facial","Rima"),
   A("12:00","Sophia Klein","Laser Underarms & Bikini","Shiva"),
   {id: uid++, s: t2m("13:00"), d: 60, blk: "Lunch", th: "Shiva"},
-  A("13:30","Olivia Brooks","Brow & Lash Lamination","Ava"),
+  A("13:30","Olivia Brooks","Brow & Lash Lamination","Rima"),
   A("14:30","James Patel","Laser Beard Line","Shiva"),
-  A("15:00","Chloe Davies","Deep Tissue Massage","Nina"),
-  A("16:15","Hannah Wright","Glacé™ Signature Facial","Nina"),
-  A("17:30","Maya Levi","Shellac Manicure","Ava")
+  A("15:00","Chloe Davies","Deep Tissue Massage","Rima"),
+  A("16:15","Hannah Wright","Glacé™ Signature Facial","Rima"),
+  A("17:45","Maya Levi","Shellac Manicure","Shiva")
 ];
 const base = new Date(); base.setHours(0,0,0,0);
 const DAYS = Array.from({length: 7}, (_, i) => { const d = new Date(base); d.setDate(d.getDate() + i); return d; });
 const DATA = {0: todayList};
 const pick = (arr, i) => arr[i % arr.length];
-DAYS.forEach((d, i) => { if (i === 0) return; const n = 5 + ((i * 7) % 5); const out = []; let t = 600 + (i % 3) * 30; for (let k = 0; k < n; k++) { const c = pick(CLIENTS, i * 3 + k), tr = pick(TR, i * 5 + k * 3); out.push(A(m2t(t), c[0], tr[0], pick(["Shiva","Ava","Nina"], k + i))); t += tr[1] + (k % 2 ? 15 : 30); if (t > 1080) break; } DATA[i] = out; });
+DAYS.forEach((d, i) => { if (i === 0) return; const n = 5 + ((i * 7) % 5); const out = []; let t = 600 + (i % 3) * 30; for (let k = 0; k < n; k++) { const c = pick(CLIENTS, i * 3 + k), tr = pick(TR, i * 5 + k * 3); out.push(A(m2t(t), c[0], tr[0], pick(["Shiva","Rima"], k + i))); t += tr[1] + (k % 2 ? 15 : 30); if (t > 1080) break; } DATA[i] = out; });
 let day = 0, filt = "All", lastDel = null;
 const hr = new Date().getHours();
 const greet = hr < 12 ? "morning" : hr < 18 ? "afternoon" : "evening";
@@ -355,7 +355,7 @@ function newBooking(at, th) {
   const start = at ? m2t(Math.ceil(at / 15) * 15) : m2t(Math.ceil((day === 0 ? NOW : 600) / 15) * 15);
   openS(`<h3>New booking</h3><p class="sub">${fmtD(DAYS[day], {weekday: "long", day: "numeric", month: "long"})}</p>
     <label class="lbl" for="nbN">Client</label><input class="inp" id="nbN" list="cdl" placeholder="Name" autocomplete="off"><datalist id="cdl">${CLIENTS.map(c => `<option value="${esc(c[0])}">`).join("")}</datalist>
-    <span class="lbl">Treatment</span>${pillsH("nbT", TR.map(t => t[0]), "BIAB")}
+    <span class="lbl">Treatment</span>${pillsH("nbT", TR.map(t => t[0]), "BIAB on Natural Nails")}
     <span class="lbl">With</span>${pillsH("nbW", Object.keys(TH), th && th !== "All" ? th : "Shiva")}
     <span class="lbl">Time</span><select class="inp" id="nbS">${times.map(t => `<option ${t === start ? "selected" : ""}>${t}</option>`).join("")}</select>
     <div class="acts" style="margin-top:18px"><button class="b gd full" id="saveB" type="button">Save booking</button></div>`);

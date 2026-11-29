@@ -212,6 +212,22 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
 @media(max-width:420px){.fo{grid-template-columns:1fr}}
 
 .lz .btn.lzp{color:#f4ecdd;border-color:rgba(244,236,221,.35);margin-left:8px}
+/* price list */
+.ptabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;margin-bottom:18px}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:10px 16px;font:500 14px Poppins,sans-serif;color:var(--ink2);cursor:pointer;transition:all .3s var(--ease)}
+.ptabs button.on{background:var(--ink);border-color:var(--ink);color:#f7f1e7}
+.plist{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,34px);columns:2;column-gap:48px;box-shadow:0 30px 60px -44px rgba(42,33,24,.45)}
+.plist .pg{break-inside:avoid;margin-bottom:22px}
+.plist h4{font:500 12px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin:0 0 6px;display:flex;justify-content:space-between}
+.pr{display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;background:none;border:0;border-bottom:1px dashed rgba(42,33,24,.14);padding:11px 0;text-align:left;cursor:pointer;font:inherit;color:inherit;align-items:baseline;transition:padding .3s var(--ease)}
+.pr:hover{padding-left:8px}
+.pr span{font-size:15px}
+.pr small{grid-column:1;color:var(--taupe);font-size:12px}
+.pr b{grid-row:1/span 2;grid-column:2;font:500 16px Poppins,sans-serif;text-align:right;white-space:nowrap}
+.pr b em{display:block;font:400 11.5px Montserrat;color:var(--taupe);font-style:normal}
+.plist.sw{animation:fin .5s var(--ease)}
+@media(max-width:760px){.plist{columns:1}}
 /* treatments */
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -400,7 +416,7 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
 <header class="hd" id="hd"><i class="sp" id="sp"></i>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="By Shiva home"><span class="logo" role="img" aria-label="By Shiva logo"></span><b>By Shiva</b></a>
-    <nav class="nav" aria-label="Main"><a href="#treatments">Treatments</a><a href="#clinic">Clinic</a><a href="#laser">Laser</a><a href="#plan">Prices</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+    <nav class="nav" aria-label="Main"><a href="#treatments">Treatments</a><a href="#clinic">Clinic</a><a href="#prices">Prices</a><a href="#laser">Laser</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
     <a class="tel" href="tel:07544154415">07544 154415</a>
     <button class="btn gold" data-book type="button">Book now</button>
   </div>
@@ -410,7 +426,7 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="trust rv"><span><b>★★★★★</b> 4.9 on Google</span><span>Open 7 days</span><span>Free laser patch test</span></div>
+      <div class="trust rv"><span><b>★★★★★</b> <span data-gr>4.9</span> on Google</span><span>Open 7 days</span><span>Free laser patch test</span></div>
       <h1 class="rv">Beauty &amp; laser <span class="it metal">clinic</span> in the heart of Whetstone</h1>
       <p class="sub rv">Laser hair removal on the Candela GentleMax Pro Plus®, Glacé™ and ClinicCare facials, massage, nails, brows, lashes, waxing and threading.</p>
       <div class="ctas rv"><button class="btn gold" data-book type="button">Book a treatment</button><a class="btn line" href="#treatments">Explore treatments</a></div>
@@ -424,7 +440,7 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
       <figure class="ph main" data-d="14"><img src="img/reception.webp" alt="" width="1091" height="822" fetchpriority="high"><span class="tag">Inside the clinic, 1353 High Road</span></figure>
       <figure class="ph sm" data-d="28"><img src="img/nails.webp" alt="" width="615" height="822"></figure>
       <div class="seal" data-d="22"><svg viewBox="0 0 200 200"><defs><path id="sealp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#sealp">BY SHIVA · BEAUTY &amp; LASER CLINIC · WHETSTONE · </textPath></text></svg><span class="logo"></span></div>
-      <div class="gcard a" data-d="34"><span class="st">★★★★★</span><b>4.9 on Google</b><small>Loved across Whetstone</small></div>
+      <div class="gcard a" data-d="34"><span class="st">★★★★★</span><b><span data-gr>4.9</span> on Google</b><small><span data-gc>41</span> reviews and counting</small></div>
       <div class="gcard b" data-d="40"><b>Candela laser</b><small>Safe on every skin tone</small></div>
     </div>
   </div>
@@ -453,6 +469,17 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
       </div>
       <div class="fq" id="fQ" aria-live="polite"></div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="prices">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kick rv">Price list</div><h2 class="h2 rv">The full <span class="it metal">menu.</span></h2></div>
+      <p class="rv">Over 90 treatments. Tap any treatment to book it, and bring our leaflet in for 10% off.</p>
+    </div>
+    <div class="ptabs rv" id="ptabs" role="tablist"></div>
+    <div class="plist rv" id="plist"></div>
   </div>
 </section>
 
@@ -520,7 +547,7 @@ h1,h2,h3{font-family:"ADLaM Display",Montserrat,sans-serif;font-weight:400;line-
 
 <section class="sec" id="reviews">
   <div class="wrap rvw">
-    <div class="score rv"><div class="n metal">4.9</div><div class="stars">★★★★★</div><p>Rated by our clients on Google</p><a href="https://www.google.com/maps/place/?q=place_id:ChIJi1Eo46sZdkgRZZO03kgln6U" target="_blank" rel="noopener">Read our reviews →</a></div>
+    <div class="score rv"><div class="n metal" data-gr>4.9</div><div class="stars" data-gs>★★★★★</div><p>From <span data-gc>41</span> Google reviews</p><a href="https://www.google.com/maps/place/?q=place_id:ChIJi1Eo46sZdkgRZZO03kgln6U" target="_blank" rel="noopener">Read our reviews →</a></div>
     <div><div class="kick rv">In their words</div><div class="qw rv" id="qw"></div><div class="dots" id="dots"></div></div>
   </div>
 </section>
@@ -576,19 +603,33 @@ const ICON = {
   massage:'<path d="M12 70h76"/><path d="M20 70c0-10 8-16 18-16h32c8 0 12 6 12 16"/><circle cx="26" cy="44" r="8"/><path d="M40 40c6-10 20-12 30-6"/>',
   nails:'<path d="M30 88V40c0-8 6-14 10-14s10 6 10 14v48M50 88V34c0-8 6-14 10-14s10 6 10 14v54"/><path d="M34 40h12M54 34h12"/>',
   brows:'<path d="M14 44c14-12 30-14 44-8M62 34c8-2 16 0 24 6"/><path d="M18 64c10 8 26 10 36 4s22-6 30 0"/><path d="M24 70l-4 6M34 74l-2 7M46 75v7M58 72l2 7M70 70l4 6"/>',
+  rejuv:'<circle cx="50" cy="54" r="22"/><path d="M50 14v10M50 84v6M18 54h-8M90 54h-8M27 31l-6-6M73 31l6-6"/><path d="M42 50c2-2 5-2 7 0M51 50c2-2 5-2 7 0M43 62c4 3 10 3 14 0"/>',
   wax:'<path d="M30 30h40v12c0 26-8 46-20 46S30 68 30 42z"/><path d="M40 30V16h20v14M38 52c6 4 18 4 24 0"/>',
   thread:'<path d="M14 72C30 30 70 30 86 72"/><path d="M20 30c20 20 40 20 60 0"/><circle cx="50" cy="50" r="3"/>'
 };
 const CATS = [
-  {n:"Laser Hair Removal", i:"laser", d:"Long-term reduction on the Candela GentleMax Pro Plus®, safe on every skin tone.", t:[["Upper Lip (Women)",15],["Underarms (Women)",20],["Bikini Line (Women)",20],["Brazilian & Peri Anal (Women)",30],["Hollywood & Peri Anal (Women)",40],["Full Face (Women)",30],["Half Leg (Women)",30],["Full Leg (Women)",60],["Full Body (Women)",120],["Beard Line (Men)",20],["Chest (Men)",30],["Full Back (Men)",40]]},
-  {n:"Facials", i:"facial", d:"Glacé™ Signature and the ClinicCare collection, for skin that glows.", t:[["Glacé™ Signature Facial",80],["Glow Brightening Facial",45],["Cinderella Facial",60],["Pure Complexion Clearing Facial",60],["Microneedling",60],["Black Tie Facial (For Men)",60],["Teen Facial",30]]},
-  {n:"Massage", i:"massage", d:"Aromatherapy, Swedish, deep tissue and pregnancy massage.", t:[["Aromatherapy Massage",60],["Swedish Massage",60],["Deep Tissue Massage",60],["Pregnancy Massage",60]]},
-  {n:"Nails", i:"nails", d:"BIAB, Shellac and Deluxe manicures and pedicures.", t:[["BIAB",60],["Shellac Manicure",45],["Shellac Pedicure",50],["Deluxe Manicure",60],["Deluxe Pedicure",60],["Classic Manicure",30],["Classic Pedicure",40]]},
-  {n:"Brows & Lashes", i:"brows", d:"Lamination, lifts and tints for a polished, natural look.", t:[["Brow & Lash Lamination",60],["Brow Lamination",45],["Lash Lift",45],["Eyebrow Tint",15],["Lash Tint",20]]},
-  {n:"Waxing", i:"wax", d:"Face and body, with a gentle hot wax option.", t:[["Brazilian Hot Wax",30],["Hollywood Hot Wax",35],["Full Leg Wax",45],["Underarms Hot Wax",15],["Full Face Wax",30]]},
-  {n:"Threading", i:"thread", d:"Precise brow and facial shaping.", t:[["Eyebrow Threading",15],["Upper Lip Threading",10],["Full Face Threading",30]]}
+  {n:"Laser Hair Removal", i:"laser", d:"Long-term reduction on the Candela GentleMax Pro Plus®, safe on every skin tone.", t:[
+    ["Upper Lip (Women)",10,30,"For women",150],["Chin (Women)",10,40,"For women",200],["Upper Lip & Chin (Women)",15,50,"For women",250],["Neck (Women)",15,50,"For women",250],["Full Face (Women)",20,70,"For women",350],["Full Face & Neck (Women)",30,90,"For women",450],["Underarms (Women)",15,40,"For women",200],["Half Arms (Women)",20,60,"For women",300],["Full Arms (Women)",30,80,"For women",400],["Full Arms & Underarms (Women)",35,100,"For women",500],["Bikini Line (Women)",20,70,"For women",350],["Brazilian & Peri Anal (Women)",30,100,"For women",500],["Hollywood & Peri Anal (Women)",40,130,"For women",650],["Half Leg (Women)",30,100,"For women",500],["Full Leg (Women)",60,160,"For women",750],["Full Back (Women)",30,120,"For women",600],["Full Body (Women)",120,250,"For women",1250],
+    ["Beard Line (Men)",20,80,"For men"],["Neck (Men)",15,70,"For men"],["Ears (Men)",10,28,"For men"],["Nose (Men)",10,28,"For men"],["Chest (Men)",30,120,"For men"],["Full Back (Men)",40,130,"For men"],["Shoulders (Men)",20,80,"For men"],["Underarms (Men)",15,50,"For men"],["Hands (Men)",10,40,"For men"],["Feet (Men)",10,40,"For men"],["Half Arms (Men)",20,60,"For men"],["Full Arms (Men)",30,80,"For men"],["Full Legs (Men)",60,170,"For men"],["Full Body (Men)",120,350,"For men"]]},
+  {n:"Facials", i:"facial", d:"Glacé™ Signature and the ClinicCare collection, for skin that glows.", t:[
+    ["Glacé™ Signature Facial",80,150,"Glacé"],["Cinderella Facial",60,100,"ClinicCare collection"],["Pure Complexion Clearing Facial",60,95,"ClinicCare collection"],["Glow Brightening Facial",45,90,"ClinicCare collection"],["Black Tie Facial (For Men)",60,110,"ClinicCare collection"],["Teen Facial",30,45,"ClinicCare collection"],["Microneedling",60,150,"ClinicCare collection"],["Back Scrub",30,40,"ClinicCare collection"]]},
+  {n:"Laser Skin Rejuvenation", i:"rejuv", d:"Brighter, smoother, more even skin on face and neck, in courses of 3 or 6.", t:[
+    ["Laser Rejuvenation Full Face",30,120,"Single session"],["Laser Rejuvenation Neck",20,80,"Single session"],["Laser Rejuvenation Full Face & Neck",45,160,"Single session"],["Laser Rejuvenation Course of 3 (Face & Neck)",45,450,"Courses"],["Laser Rejuvenation Course of 6 (Face & Neck)",45,850,"Courses"]]},
+  {n:"Massage", i:"massage", d:"Aromatherapy, Swedish, deep tissue and pregnancy massage.", t:[
+    ["Aromatherapy Massage",60,75,"60 minutes"],["Deep Tissue Massage",60,78,"60 minutes"],["Pregnancy Massage",60,75,"60 minutes"],["Swedish Massage",60,75,"60 minutes"]]},
+  {n:"Nails", i:"nails", d:"BIAB, Shellac and Deluxe manicures and pedicures.", t:[
+    ["Classic Manicure",30,30,"Manicure"],["Shellac Manicure",45,35,"Manicure"],["Deluxe Manicure",60,50,"Manicure"],["BIAB Extensions Manicure",90,55,"Manicure"],["BIAB on Natural Nails Manicure",60,50,"Manicure"],["BIAB Infill Manicure",60,45,"Manicure"],
+    ["Classic Pedicure",40,40,"Pedicure"],["Shellac Pedicure",50,45,"Pedicure"],["Deluxe Pedicure",60,55,"Pedicure"]]},
+  {n:"Brows & Lashes", i:"brows", d:"Lamination, lifts and tints for a polished, natural look.", t:[
+    ["Eyebrow Wax",15,12,"Brows & lashes"],["Eyebrow Threading",15,12,"Brows & lashes"],["Eyebrow Tint",15,12,"Brows & lashes"],["Lash Tint",20,15,"Brows & lashes"],["Brow Lamination",45,50,"Brows & lashes"],["Lash Lift",45,45,"Brows & lashes"],["Lash Lift and Tint",60,50,"Brows & lashes"],["Brow & Lash Lamination (Package)",75,90,"Brows & lashes"]]},
+  {n:"Waxing", i:"wax", d:"Face and body, with a gentle hot wax option.", t:[
+    ["Full Face Wax",20,30,"Face waxing"],["Side of Face Wax",10,10,"Face waxing"],["Neck Wax",10,10,"Face waxing"],["Chin Wax",5,8,"Face waxing"],["Upper Lip Wax",5,8,"Face waxing"],
+    ["Full Leg Wax",40,30,"Body waxing"],["Half Leg Wax (Upper)",25,20,"Body waxing"],["Half Leg Wax (Lower)",25,18,"Body waxing"],["Bikini Line Wax",15,18,"Body waxing"],["High Bikini Wax",20,20,"Body waxing"],["Full Leg & Bikini Wax",50,39,"Body waxing"],["Hollywood Wax",30,35,"Body waxing"],["Brazilian Wax",30,33,"Body waxing"],["Buttocks Wax",15,20,"Body waxing"],["Full Arms Wax",25,23,"Body waxing"],["Half Arms Wax",15,18,"Body waxing"],["Underarms Wax",10,13,"Body waxing"],["Lower Back Wax",10,15,"Body waxing"],["Abdomen Wax",15,20,"Body waxing"],["Back Wax (Men)",25,35,"Body waxing"],["Back & Shoulders Wax (Men)",30,45,"Body waxing"],
+    ["Hollywood Hot Wax",35,38,"Hot wax"],["Brazilian Hot Wax",30,35,"Hot wax"],["Bikini Line Hot Wax",20,25,"Hot wax"],["Underarms Hot Wax",15,15,"Hot wax"]]},
+  {n:"Threading", i:"thread", d:"Precise brow and facial shaping.", t:[
+    ["Eyebrow Threading",15,12,"Threading"],["Full Face Threading",30,30,"Threading"],["Side of Face Threading",10,10,"Threading"],["Upper Lip Threading",5,8,"Threading"],["Chin Threading",5,8,"Threading"]]}
 ];
-const HOURS = [["Monday","10:00","19:00"],["Tuesday","10:00","19:00"],["Wednesday","10:00","19:00"],["Thursday","10:00","20:00"],["Friday","10:00","20:00"],["Saturday","09:00","18:00"],["Sunday","11:00","17:00"]];
+const HOURS = [["Monday","10:00","19:00"],["Tuesday","10:00","19:00"],["Wednesday","10:00","19:00"],["Thursday","10:00","19:00"],["Friday","10:00","19:00"],["Saturday","09:00","18:00"],["Sunday","11:00","17:00"]];
 const QUOTES = [
   ["Nothing felt forced or overly salesy. Everyone is so understanding, friendly and takes the time to explain everything properly.","Google review, wax and laser"],
   ["Very professional, friendly and caring. They have the latest technology for laser hair removal.","Google review, laser hair removal"],
@@ -602,8 +643,7 @@ setTimeout(() => { const l = $("#ld"); if (l) l.remove(); }, 3900);
 
 const mq = ["Laser hair removal","Glacé™ facials","Massage","BIAB nails","Brows & lashes","Waxing","Threading","Open seven days"];
 $("#mq").innerHTML = [...mq, ...mq].map(t => `<span>${esc(t)}</span>`).join("");
-$("#tgrid").innerHTML = CATS.map(c => `<a class="tc rv" href="#" data-book data-cat="${esc(c.n)}"><span class="ic"><svg viewBox="0 0 100 100" aria-hidden="true">${ICON[c.i]}</svg></span><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><span class="go">Book now <i aria-hidden="true">→</i></span></a>`).join("")
-  + `<div class="tc dk rv"><b class="metal">80+</b><h3>Treatments on our menu</h3><p>The full price list arrives with our new menu.</p></div>`;
+$("#tgrid").innerHTML = CATS.map(c => `<a class="tc rv" href="#" data-book data-cat="${esc(c.n)}"><span class="ic"><svg viewBox="0 0 100 100" aria-hidden="true">${ICON[c.i]}</svg></span><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><span class="go">Book now <i aria-hidden="true">→</i></span></a>`).join("");
 $("#qw").innerHTML = QUOTES.map((q, i) => `<div class="qt ${i ? "" : "on"}"><blockquote>${esc(q[0])}</blockquote><cite>${esc(q[1])}</cite></div>`).join("");
 $("#dots").innerHTML = QUOTES.map((q, i) => `<button type="button" aria-label="Show review ${i + 1}" class="${i ? "" : "on"}" data-q="${i}"><i></i></button>`).join("");
 const today = (new Date().getDay() + 6) % 7;
@@ -650,16 +690,16 @@ const LABELS = ["Choose a treatment","Choose a therapist","Pick a date and time"
 const bk = $("#bk"), mid = $("#mid"), bot = $("#bot");
 const fmtDay = d => d.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"});
 const days = Array.from({length:14}, (_, i) => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + i); return d; });
-const slots = d => { const h = HOURS[(d.getDay() + 6) % 7]; const a = +h[1].slice(0,2), b = +h[2].slice(0,2); const dur = S.tr ? S.tr[1] : 30; const out = []; for (let m = a * 60; m + dur <= b * 60; m += 30) { const t = new Date(d); t.setMinutes(m); if (t > new Date()) out.push(String(Math.floor(m / 60)).padStart(2,"0") + ":" + String(m % 60).padStart(2,"0")); } return out; };
+const slots = d => { const h = HOURS[(d.getDay() + 6) % 7]; const a = +h[1].slice(0,2), b = +h[2].slice(0,2); const dur = S.tr ? S.tr[1] : 30; const out = []; for (let m = a * 60; m + dur <= b * 60; m += 15) { const t = new Date(d); t.setMinutes(m); if (t > new Date()) out.push(String(Math.floor(m / 60)).padStart(2,"0") + ":" + String(m % 60).padStart(2,"0")); } return out; };
 function render() {
   $$("#prog i").forEach((el, i) => el.classList.toggle("on", i <= S.step));
   $("#stepL").textContent = S.step < 5 ? `Step ${S.step + 1} of 5 · ${LABELS[S.step]}` : "";
   let html = "", can = false;
   if (S.step === 0) {
-    html = `<div class="chips">${CATS.map(c => `<button class="chip ${c.n === S.cat ? "on" : ""}" data-cp="${esc(c.n)}" type="button">${esc(c.n)}</button>`).join("")}</div>` + CATS.find(c => c.n === S.cat).t.map(t => `<button class="opt ${S.tr && S.tr[0] === t[0] ? "on" : ""}" data-tr="${esc(t[0])}" type="button"><span>${esc(t[0])}</span><small>${t[1]} min</small></button>`).join("");
+    html = `<div class="chips">${CATS.map(c => `<button class="chip ${c.n === S.cat ? "on" : ""}" data-cp="${esc(c.n)}" type="button">${esc(c.n)}</button>`).join("")}</div>` + CATS.find(c => c.n === S.cat).t.map(t => `<button class="opt ${S.tr && S.tr[0] === t[0] ? "on" : ""}" data-tr="${esc(t[0])}" type="button"><span>${esc(t[0])}</span><small>${t[1]} min${t[2] ? " · £" + t[2] : ""}</small></button>`).join("");
     can = !!S.tr;
   } else if (S.step === 1) {
-    html = ["Any therapist","Shiva"].map(t => `<button class="opt ${S.ther === t ? "on" : ""}" data-th="${t}" type="button"><span>${t}</span><small>${t === "Any therapist" ? "Soonest availability" : ""}</small></button>`).join("") + `<p class="demo">Team names will be added once confirmed.</p>`;
+    html = ["Any therapist","Shiva","Rima"].map(t => `<button class="opt ${S.ther === t ? "on" : ""}" data-th="${t}" type="button"><span>${t}</span><small>${t === "Any therapist" ? "Soonest availability" : ""}</small></button>`).join("");
     can = true;
   } else if (S.step === 2) {
     html = `<div class="days">${days.map((d, i) => `<button class="day ${S.day === i ? "on" : ""}" data-d="${i}" type="button">${d.toLocaleDateString("en-GB",{weekday:"short"})}<b>${d.getDate()}</b>${d.toLocaleDateString("en-GB",{month:"short"})}</button>`).join("")}</div>` + (S.day !== null ? `<div class="times">${slots(days[S.day]).map(t => `<button class="tmb ${S.time === t ? "on" : ""}" data-t="${t}" type="button">${t}</button>`).join("") || "<p>No times left this day.</p>"}</div>` : "");
@@ -668,7 +708,7 @@ function render() {
     html = `<label class="fld"><span>Full name</span><input id="fN" autocomplete="name" value="${esc(S.name)}"></label><label class="fld"><span>Mobile</span><input id="fP" type="tel" autocomplete="tel" value="${esc(S.phone)}"></label><label class="fld"><span>Email</span><input id="fE" type="email" autocomplete="email" value="${esc(S.email)}"></label><label class="chk"><input id="fF" type="checkbox" ${S.first ? "checked" : ""}> This is my first visit</label>${S.cat === "Laser Hair Removal" && S.first ? `<div class="note">New laser clients need a free patch test 24 to 48 hours before the first session. We’ll book it for you and confirm by text.</div>` : ""}<label class="fld"><span>Anything we should know? (optional)</span><textarea id="fT" rows="3">${esc(S.notes)}</textarea></label>`;
     can = true;
   } else if (S.step === 4) {
-    html = `<div class="sum"><div><span>Treatment</span><b>${esc(S.tr[0])}</b></div><div><span>Length</span><b>${S.tr[1]} min</b></div><div><span>Therapist</span><b>${esc(S.ther)}</b></div><div><span>When</span><b>${fmtDay(days[S.day])}, ${S.time}</b></div><div><span>Name</span><b>${esc(S.name)}</b></div><div><span>Payment</span><b>Pay at the clinic</b></div></div>${S.first ? `<div class="note" style="margin-top:14px">10% off your first visit is applied at the clinic.</div>` : ""}`;
+    html = `<div class="sum"><div><span>Treatment</span><b>${esc(S.tr[0])}</b></div><div><span>Length</span><b>${S.tr[1]} min</b></div>${S.tr[2] ? `<div><span>Price</span><b>£${S.tr[2]}</b></div>` : ""}<div><span>Therapist</span><b>${esc(S.ther)}</b></div><div><span>When</span><b>${fmtDay(days[S.day])}, ${S.time}</b></div><div><span>Name</span><b>${esc(S.name)}</b></div><div><span>Payment</span><b>Pay at the clinic</b></div></div>${S.first ? `<div class="note" style="margin-top:14px">10% off your first visit is applied at the clinic.</div>` : ""}`;
     can = true;
   } else {
     html = `<div class="done"><span class="logo"></span><h3>You’re booked in</h3><p>We’ve emailed your confirmation. See you on ${fmtDay(days[S.day])} at ${S.time}.</p><p class="demo">Preview only: no booking was made.</p></div>`;
@@ -693,6 +733,24 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => { if (e.target.id === "fF") { save(); render(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && bk.classList.contains("open")) closeB(); });
+
+
+/* live Google rating: reviews.json is refreshed from Google automatically */
+const setG = g => { if (!g || !g.rating) return; const r = Number(g.rating); $$("[data-gr]").forEach(e => e.textContent = r.toFixed(1)); if (g.count) $$("[data-gc]").forEach(e => e.textContent = g.count);
+  const full = Math.round(r); $$("[data-gs]").forEach(e => e.textContent = "★".repeat(full) + "☆".repeat(5 - full)); };
+fetch("reviews.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(setG).catch(() => {});
+/* price list */
+const PT = $("#ptabs"), PL = $("#plist"); let pcat = CATS[0].n;
+const drawPL = () => {
+  PT.innerHTML = CATS.map(c => `<button class="${c.n === pcat ? "on" : ""}" data-pc="${esc(c.n)}" type="button" role="tab" aria-selected="${c.n === pcat}">${esc(c.n)}</button>`).join("");
+  const c = CATS.find(c => c.n === pcat), groups = [...new Set(c.t.map(t => t[3]))];
+  PL.innerHTML = groups.map(g => `<div class="pg"><h4><span>${esc(g)}</span>${c.n === "Laser Hair Removal" && g === "For women" ? "<span>Single · Course of 6</span>" : ""}</h4>${c.t.filter(t => t[3] === g).map(t => `<button class="pr" data-pr="${esc(t[0])}" type="button"><span>${esc(t[0].replace(/ \((Women|Men)\)$/, ""))}</span><small>${t[1]} min</small><b>£${t[2].toLocaleString("en-GB")}${t[4] ? `<em>£${t[4].toLocaleString("en-GB")} for 6</em>` : ""}</b></button>`).join("")}</div>`).join("");
+  PL.classList.remove("sw"); void PL.offsetWidth; PL.classList.add("sw");
+};
+PT.addEventListener("click", e => { const b = e.target.closest("[data-pc]"); if (b) { pcat = b.dataset.pc; drawPL(); } });
+PL.addEventListener("click", e => { const b = e.target.closest("[data-pr]"); if (!b) return; const t = CATS.find(c => c.n === pcat).t.find(t => t[0] === b.dataset.pr); openB(pcat); S.tr = t; S.step = 1; render(); });
+drawPL();
+
 /* ---------- laser planner ---------- */
 const AREAS = {
   w: [
@@ -703,18 +761,18 @@ const AREAS = {
   ],
   m: [
     ["Face",[["Nose",28,140,["nose"],10],["Ears",28,140,["ears"],10],["Beard Line",80,400,["beard"],20],["Neck",70,350,["neck"],15]]],
-    ["Body",[["Chest",100,500,["chest"],30],["Stomach",90,450,["stomach"],30],["Shoulders",80,400,["shoulders"],20],["Full Back",130,650,["back"],40]]],
-    ["Arms, hands & feet",[["Half Arms",60,300,["forearm"],20],["Full Arms",80,400,["forearm","upperarm"],30],["Hands",40,200,["hands"],10],["Feet",40,200,["feet"],10]]]
+    ["Body",[["Chest",120,600,["chest","stomach"],30],["Shoulders",80,400,["shoulders"],20],["Full Back",130,650,["back"],40],["Underarms",50,250,["underarm"],15]]],
+    ["Arms & legs",[["Half Arms",60,300,["forearm"],20],["Full Arms",80,400,["forearm","upperarm"],30],["Hands",40,200,["hands"],10],["Feet",40,200,["feet"],10],["Full Legs",170,850,["thighs","calves"],60],["Full Body",350,1750,["*"],120]]]
   ]
 };
 const PRIMARY = {w:{lip:"Upper Lip",chin:"Chin",face:"Full Face",neck:"Neck",underarm:"Underarms",forearm:"Half Arms",upperarm:"Full Arms",bikini:"Bikini Line",calves:"Half Leg",thighs:"Full Leg",back:"Full Back"},
-                 m:{nose:"Nose",ears:"Ears",beard:"Beard Line",neck:"Neck",chest:"Chest",stomach:"Stomach",shoulders:"Shoulders",back:"Full Back",forearm:"Half Arms",upperarm:"Full Arms",hands:"Hands",feet:"Feet"}};
-const ALLZ = {w:["face","lip","chin","neck","underarm","upperarm","forearm","bikini","thighs","calves","back"]};
+                 m:{nose:"Nose",ears:"Ears",beard:"Beard Line",neck:"Neck",chest:"Chest",stomach:"Chest",shoulders:"Shoulders",back:"Full Back",underarm:"Underarms",forearm:"Half Arms",upperarm:"Full Arms",hands:"Hands",feet:"Feet",thighs:"Full Legs",calves:"Full Legs"}};
+const ALLZ = {w:["face","lip","chin","neck","underarm","upperarm","forearm","bikini","thighs","calves","back"],m:["nose","ears","beard","neck","chest","stomach","shoulders","back","underarm","forearm","upperarm","hands","feet","thighs","calves"]};
 const P = {g:"w", sel:[]};
 const BASEZ = ["face","thighs","calves","hands","feet","forearm","upperarm"];
 const flatA = g => AREAS[g].flatMap(x => x[1]);
 const findA = (g, n) => flatA(g).find(a => a[0] === n);
-const zonesOf = a => a[3][0] === "*" ? ALLZ.w : a[3];
+const zonesOf = a => a[3][0] === "*" ? ALLZ[P.g] : a[3];
 /* figure: [zone, path, mirror?, view] ; zone "" = base silhouette */
 const FIG_FRONT = [
   ["", "M70 100 Q110 92 150 100 L156 112 Q150 150 146 196 Q144 230 150 262 L70 262 Q76 230 74 196 Q70 150 64 112Z"],
@@ -776,11 +834,11 @@ function drawPlan() {
   $("#aChips").innerHTML = AREAS[g].map(([h, list]) => `<div class="cg"><h4>${h}</h4><div>${list.map(a => `<button class="ac ${P.sel.includes(a[0]) ? "on" : ""}" data-a="${esc(a[0])}" type="button" aria-pressed="${P.sel.includes(a[0])}">${esc(a[0])}<small>${fmt(a[1])}</small></button>`).join("")}</div></div>`).join("");
   const items = P.sel.map(n => findA(g, n));
   const one = items.reduce((s, a) => s + a[1], 0), six = items.reduce((s, a) => s + a[2], 0), save = one * 6 - six;
-  const fb = findA("w", "Full Body");
-  const tip = g === "w" && !P.sel.includes("Full Body") && one > fb[1] ? `<p class="tip">Tip: Full Body is ${fmt(fb[1])} a session, which saves you ${fmt(one - fb[1])}. <button data-fb type="button">Switch to Full Body</button></p>` : "";
+  const fb = findA(g, "Full Body");
+  const tip = !P.sel.includes("Full Body") && one > fb[1] ? `<p class="tip">Tip: Full Body is ${fmt(fb[1])} a session, which saves you ${fmt(one - fb[1])}. <button data-fb type="button">Switch to Full Body</button></p>` : "";
   $("#pSum").innerHTML = items.length ? `<h3>Your plan</h3><ul>${items.map(a => `<li><span>${esc(a[0])}</span><span>${fmt(a[1])}<button data-rm="${esc(a[0])}" type="button" aria-label="Remove ${esc(a[0])}">×</button></span></li>`).join("")}</ul>
     <div class="tot"><div><span>Per session</span><b class="metal" id="t1">${fmt(one)}</b></div><div><span>Course of 6</span><b>${fmt(six)}</b><small>${save > 0 ? "You save " + fmt(save) : ""}</small></div></div>${tip}
-    <button class="btn gold" id="planBook" type="button">Book a free patch test</button><p class="fine">Prices from our current menu. Free patch test before your first session.</p>`
+    <button class="btn gold" id="planBook" type="button">Book a free patch test</button><p class="fine">${g === "m" ? "Course price is 6 sessions for the price of 5. " : ""}Free patch test before your first session.</p>`
     : `<h3>Your plan</h3><p class="empty">Nothing selected yet. Tap an area on the body or in the list to start building your plan.</p>`;
   const t = $("#t1"); if (t) { t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop"); }
 }
@@ -813,25 +871,25 @@ const FX = {
 };
 const RES = {
   laser:["Laser hair removal","Candela GentleMax Pro Plus®, safe on every skin tone. Build your plan to see your exact price.","Laser Hair Removal",null,"from £28 a session","plan"],
-  wax:["Hot wax","Smooth for weeks, with a gentle hot wax that's kinder on sensitive skin.","Waxing",null,"15 to 45 min"],
-  thread:["Threading","Precise, quick shaping for brows and face.","Threading",null,"10 to 30 min"],
+  wax:["Hot wax","Smooth for weeks, with a gentle hot wax that's kinder on sensitive skin.","Waxing",null,"from £8"],
+  thread:["Threading","Precise, quick shaping for brows and face.","Threading",null,"from £8"],
   blacktie:["Black Tie Facial","A deep clean, hydrate and reset made for men's skin.","Facials","Black Tie Facial (For Men)","60 min · £110"],
   teen:["Teen Facial","A gentle clearing facial for young skin, with simple aftercare advice.","Facials","Teen Facial","30 min · £45"],
   glow:["Glow Brightening Facial","A quick brightening boost that brings back your glow.","Facials","Glow Brightening Facial","45 min · £90"],
   cind:["Cinderella Facial","Our signature pick-me-up for instantly fresher, plumper skin.","Facials","Cinderella Facial","60 min · £100"],
   clear:["Pure Complexion Clearing Facial","Deep cleanse and extractions to calm breakouts and congestion.","Facials","Pure Complexion Clearing Facial","60 min · £95"],
-  micro:["Microneedling","Stimulates collagen to soften fine lines, scarring and texture.","Facials","Microneedling","60 min · £140"],
+  micro:["Microneedling","Stimulates collagen to soften fine lines, scarring and texture.","Facials","Microneedling","60 min · £150"],
   glace:["Glacé™ Signature Facial","Our most indulgent facial. 80 minutes of cooling, sculpting and glow.","Facials","Glacé™ Signature Facial","80 min · £150"],
-  aroma:["Aromatherapy Massage","Warm oils and slow, flowing pressure to switch off completely.","Massage","Aromatherapy Massage","60 min"],
-  deep:["Deep Tissue Massage","Firm, focused work on tight shoulders, back and knots.","Massage","Deep Tissue Massage","60 min"],
-  preg:["Pregnancy Massage","Safe, supported positioning to ease aches for mums to be.","Massage","Pregnancy Massage","60 min"],
-  swed:["Swedish Massage","The classic. Relaxing, full body, just the right pressure.","Massage","Swedish Massage","60 min"],
-  biab:["BIAB","Builder gel that strengthens your natural nails and lasts for weeks.","Nails","BIAB","60 min · 20% off online"],
-  shellac:["Shellac Manicure","High shine colour that stays chip free for around two weeks.","Nails","Shellac Manicure","45 min"],
-  deluxe:["Deluxe Manicure","Soak, shape, scrub, massage and polish. Proper me time.","Nails","Deluxe Manicure","60 min"],
-  browlam:["Brow Lamination","Fuller, brushed up brows that hold their shape for weeks.","Brows & Lashes","Brow Lamination","45 min"],
-  lashlift:["Lash Lift","A natural curl and lift, no extensions needed.","Brows & Lashes","Lash Lift","45 min"],
-  bothlam:["Brow & Lash Lamination","The full refresh, brows and lashes done together.","Brows & Lashes","Brow & Lash Lamination","60 min"]
+  aroma:["Aromatherapy Massage","Warm oils and slow, flowing pressure to switch off completely.","Massage","Aromatherapy Massage","60 min · £75"],
+  deep:["Deep Tissue Massage","Firm, focused work on tight shoulders, back and knots.","Massage","Deep Tissue Massage","60 min · £78"],
+  preg:["Pregnancy Massage","Safe, supported positioning to ease aches for mums to be.","Massage","Pregnancy Massage","60 min · £75"],
+  swed:["Swedish Massage","The classic. Relaxing, full body, just the right pressure.","Massage","Swedish Massage","60 min · £75"],
+  biab:["BIAB","Builder gel that strengthens your natural nails and lasts for weeks.","Nails","BIAB on Natural Nails Manicure","60 min · £50"],
+  shellac:["Shellac Manicure","High shine colour that stays chip free for around two weeks.","Nails","Shellac Manicure","45 min · £35"],
+  deluxe:["Deluxe Manicure","Soak, shape, scrub, massage and polish. Proper me time.","Nails","Deluxe Manicure","60 min · £50"],
+  browlam:["Brow Lamination","Fuller, brushed up brows that hold their shape for weeks.","Brows & Lashes","Brow Lamination","45 min · £50"],
+  lashlift:["Lash Lift","A natural curl and lift, no extensions needed.","Brows & Lashes","Lash Lift","45 min · £45"],
+  bothlam:["Brow & Lash Lamination","The full refresh, brows and lashes done together.","Brows & Lashes","Brow & Lash Lamination (Package)","75 min · £90"]
 };
 const F = {path:[], skin:null};
 function drawF() {
